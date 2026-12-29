@@ -611,7 +611,7 @@
   }
 
   .site-footer {
-    padding-block: 1.5rem 2.5rem;
+    padding-block: 1.5rem 5.25rem;
     font-size: 0.74rem;
     color: var(--ink-muted);
     display: flex;

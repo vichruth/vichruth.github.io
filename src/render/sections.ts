@@ -451,5 +451,16 @@ export function renderPortfolio(): string {
       <span>${esc(PORTFOLIO.name)} · PRECISION</span>
       <span>VIT Vellore · ${esc(PORTFOLIO.location)}</span>
     </footer>
+
+    <aside class="precision-dial" id="precision-dial" aria-label="Quantization precision control">
+      <span class="dial-label" aria-hidden="true">PRECISION</span>
+      <div class="dial-group" role="radiogroup" aria-label="Select visual precision">
+        <button type="button" class="dial-btn" role="radio" aria-checked="true" data-level="fp32">FP32</button>
+        <button type="button" class="dial-btn" role="radio" aria-checked="false" data-level="fp16" tabindex="-1">FP16</button>
+        <button type="button" class="dial-btn" role="radio" aria-checked="false" data-level="int8" tabindex="-1">INT8</button>
+        <button type="button" class="dial-btn" role="radio" aria-checked="false" data-level="int4" tabindex="-1">INT4</button>
+      </div>
+      <span class="sr-only" id="precision-live" role="status" aria-live="polite"></span>
+    </aside>
   `;
 }
