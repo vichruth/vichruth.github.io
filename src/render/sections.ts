@@ -187,7 +187,8 @@ export function renderPortfolio(): string {
             ${proj.tags.map((t) => `<span class="tag-pill">${esc(t)}</span>`).join("")}
           </div>
           <div class="project-foot">
-            <span class="mono-label">${proj.tags.length} tags</span>
+            <span class="mono-label reid-sim-badge" hidden></span>
+            <button type="button" class="reid-query-btn">Query</button>
             ${linkHtml}
           </div>
         </article>`;
@@ -337,7 +338,11 @@ export function renderPortfolio(): string {
             <h2 class="section-title">03 / Projects <em class="serif-accent">gallery</em></h2>
             <span class="fig-caption"><strong>FIG. 04</strong> · ${PORTFOLIO.projects.length} ENTRIES</span>
           </div>
-          <div class="project-grid">
+          <div class="reid-status-bar" id="reid-status-bar">
+            <span class="mono-label" id="reid-status-text">Click any project box to make it the query and re-rank by tag similarity.</span>
+            <button type="button" class="btn reid-reset-btn" id="reid-reset-btn" hidden>Reset gallery</button>
+          </div>
+          <div class="project-grid" id="project-grid">
             ${projectBoxes}
           </div>
         </div>
@@ -360,7 +365,7 @@ export function renderPortfolio(): string {
               <span class="mono-label">${esc(PORTFOLIO.featuredIndustry.org)}</span>
             </div>
             <p>${esc(PORTFOLIO.featuredIndustry.summary)}</p>
-            ${renderAutomationPreview()}
+            <div id="approval-gate-mount" class="interactive-mount">${renderAutomationPreview()}</div>
           </article>
 
           <div style="margin-top:clamp(1.75rem,3vw,2.5rem)">
@@ -379,7 +384,10 @@ export function renderPortfolio(): string {
             <h2 class="section-title">05 / Skill <em class="serif-accent">tokens</em></h2>
             <span class="fig-caption"><strong>FIG. 06</strong> · MATRIX</span>
           </div>
-          <div class="skill-matrix">
+          <div class="skill-match-panel" id="skill-match-panel" role="status" aria-live="polite">
+            <span class="mono-label">Hover, focus, or tap any skill token to highlight where I used it.</span>
+          </div>
+          <div class="skill-matrix" id="skill-matrix">
             ${skillCells}
           </div>
         </div>

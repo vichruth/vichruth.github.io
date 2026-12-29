@@ -690,12 +690,169 @@
 
   .project-foot {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem 0.6rem;
     padding-top: 0.55rem;
     border-top: var(--rule-weight) solid var(--grid);
     font-size: 0.72rem;
+  }
+
+  /* Phase 5: Project Re-ID, Approval Gate & Skill Token Matrix */
+  .reid-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    padding: 0.65rem 0.85rem;
+    border: var(--rule-weight) solid var(--grid-strong);
+    background: var(--paper-deep);
+  }
+
+  .reid-reset-btn {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.68rem;
+  }
+
+  .project-box[role="button"] {
+    cursor: pointer;
+  }
+
+  .project-box.is-query {
+    border-color: var(--signal);
+    border-width: 2px;
+    background: var(--paper-deep);
+  }
+
+  .project-box.is-ranked .det-label {
+    font-weight: 600;
+  }
+
+  .tag-pill.is-shared {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .reid-sim-badge {
+    color: var(--signal-text);
+    font-weight: 600;
+  }
+
+  .reid-sim-badge[hidden],
+  .reid-reset-btn[hidden] {
+    display: none;
+  }
+
+  .reid-query-btn {
+    appearance: none;
+    background: transparent;
+    border: var(--rule-weight) solid var(--grid-strong);
+    padding: 0.16rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .reid-query-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .ag-shell {
+    padding: clamp(0.85rem, 2vw, 1.2rem);
+    border: var(--rule-weight) solid var(--ink);
+    background: var(--paper-deep);
+  }
+
+  .ag-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .ag-scroll {
+    overflow-x: auto;
+    padding-block: 0.4rem;
+  }
+
+  .ag-svg {
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+  }
+
+  .ag-status {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    margin-top: 0.6rem;
+    padding-top: 0.55rem;
+    border-top: var(--rule-weight) solid var(--grid-strong);
+  }
+
+  .ag-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+
+  .ag-controls .btn[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .skill-match-panel {
+    margin-bottom: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border: var(--rule-weight) solid var(--ink);
+    background: var(--paper-deep);
+    min-height: 2.85rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .skill-match-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skill-match-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.24rem 0.55rem;
+    border: var(--rule-weight) solid var(--ink);
+    background: var(--paper);
+    text-decoration: none;
+    font-size: 0.74rem;
+  }
+
+  .skill-match-chip small {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--signal-text);
+  }
+
+  .token[role="button"] {
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-precision), color 150ms var(--ease-precision);
+  }
+
+  .token.is-active,
+  .token:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
   }
 
   @media (max-width: 960px) {

@@ -33,5 +33,20 @@ if (app) {
         mountClassroomSim(clsMount);
       });
     }
+
+    void import("./modules/project-reid.ts").then(({ mountProjectReid }) => {
+      mountProjectReid();
+    });
+
+    const agMount = document.getElementById("approval-gate-mount");
+    if (agMount) {
+      void import("./modules/approval-gate.ts").then(({ mountApprovalGate }) => {
+        mountApprovalGate(agMount);
+      });
+    }
+
+    void import("./modules/skill-matrix.ts").then(({ mountSkillMatrix }) => {
+      mountSkillMatrix();
+    });
   });
 }
