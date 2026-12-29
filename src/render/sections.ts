@@ -159,7 +159,11 @@ export function renderPortfolio(): string {
         <ul class="bullet-list">
           ${item.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}
         </ul>
-        ${item.id === "iiit-kottayam" ? renderSilentFailurePreview() : renderClassroomPreview()}
+        ${
+          item.id === "iiit-kottayam"
+            ? `<div id="silent-failure-mount" class="interactive-mount">${renderSilentFailurePreview()}</div>`
+            : `<div id="classroom-sim-mount" class="interactive-mount">${renderClassroomPreview()}</div>`
+        }
       </article>`
     )
     .join("");

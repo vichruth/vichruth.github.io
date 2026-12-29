@@ -14,10 +14,24 @@ if (app) {
   mountPrecisionDial();
   mountCopyEmail(PORTFOLIO.email);
 
-  // Lazy-load the Canvas 2D patch hero after initial paint so static HTML renders instantly
+  // Lazy-load interactive modules so initial static HTML paints immediately
   requestAnimationFrame(() => {
     void import("./modules/patch-hero.ts").then(({ mountPatchHero }) => {
       mountPatchHero(`${PORTFOLIO.name}.`);
     });
+
+    const sfMount = document.getElementById("silent-failure-mount");
+    if (sfMount) {
+      void import("./modules/silent-failure.ts").then(({ mountSilentFailure }) => {
+        mountSilentFailure(sfMount);
+      });
+    }
+
+    const clsMount = document.getElementById("classroom-sim-mount");
+    if (clsMount) {
+      void import("./modules/classroom-sim.ts").then(({ mountClassroomSim }) => {
+        mountClassroomSim(clsMount);
+      });
+    }
   });
 }
