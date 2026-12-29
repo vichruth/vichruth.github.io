@@ -92,6 +92,7 @@ export function mountSilentFailure(container: HTMLElement): void {
           </div>
         </div>
 
+        <div class="diagram-scroll-hint mono-label">← scroll pipeline horizontally →</div>
         <div class="sf-diagram-scroll">
           <svg viewBox="0 0 680 120" class="sf-pipeline-svg" aria-label="Interactive TransReID tensor pipeline: click BNNECK, EVAL MATRIX, and LOSS to fix bugs">
             <defs>

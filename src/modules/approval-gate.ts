@@ -70,6 +70,7 @@ export function mountApprovalGate(container: HTMLElement): void {
           <span class="mono-label" id="ag-status-badge">${stage.toUpperCase()}</span>
         </div>
 
+        <div class="diagram-scroll-hint mono-label">← scroll pipeline horizontally →</div>
         <div class="ag-scroll">
           <svg viewBox="0 0 800 130" class="ag-svg" role="img" aria-label="Eight-phase automation graph where a packet pauses at 07 Human Gate awaiting Approve, Edit, or Skip">
             <defs>

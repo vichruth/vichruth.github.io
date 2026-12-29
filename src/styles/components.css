@@ -613,6 +613,19 @@
     gap: 0.12rem;
   }
 
+  .diagram-scroll-hint {
+    display: none;
+    margin-top: 0.45rem;
+    font-size: 0.64rem;
+    color: var(--signal-text);
+  }
+
+  @media (max-width: 720px) {
+    .diagram-scroll-hint {
+      display: block;
+    }
+  }
+
   @media (max-width: 600px) {
     .cls-stats {
       grid-template-columns: 1fr;
