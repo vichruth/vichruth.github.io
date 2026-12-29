@@ -1,31 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Vichruth M. — Machine Learning & Edge-AI Engineer</title>
+    <title>Vichruth M — Computer Vision, Edge AI &amp; Systems</title>
     <meta
       name="description"
-      content="Portfolio of Vichruth M. — CS engineering student building efficient machine learning systems: computer vision, LLMs, and models optimized to run natively at the edge."
+      content="Portfolio of Vichruth M — Computer Vision, Vision Transformers, Edge AI compression &amp; systems engineer. Crafted in Neo-Chola Minimalism."
     />
-    <meta name="author" content="Vichruth M." />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="author" content="Vichruth M" />
+    <meta name="theme-color" content="#141210" />
+    <link rel="canonical" href="https://vichruth.github.io/" />
 
-    <!-- Open Graph / social preview -->
+    <!-- Open Graph / Twitter preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Vichruth M. — Machine Learning & Edge-AI Engineer" />
+    <meta property="og:title" content="Vichruth M — Computer Vision, Edge AI &amp; Systems" />
     <meta
       property="og:description"
-      content="Building efficient ML systems: computer vision, LLMs, and models optimized to run natively at the edge."
+      content="Building lean, first-principles ML systems: Vision Transformers, 4-bit quantization, offline Edge AI, and backend architecture."
     />
-    <meta property="og:url" content="https://vichruth.github.io" />
+    <meta property="og:url" content="https://vichruth.github.io/" />
+    <meta property="og:image" content="https://vichruth.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://vichruth.github.io/og-image.png" />
 
-    <!-- Inline SVG favicon: emerald monogram -->
+    <!-- Inline SVG favicon: bronze Chola monogram -->
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%2334d399'%3EV%3C/text%3E%3C/svg%3E"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141210'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23C99A45' stroke-width='1.5'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='600' text-anchor='middle' fill='%23C99A45'%3EV%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Apply saved theme before first paint to prevent flash -->
+    <script>
+      try {
+        var t = localStorage.getItem("vichruth-theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute("content", t === "light" ? "#F2E9D8" : "#141210");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Classical Tamil & Technical Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Tiro+Tamil:ital@0;1&display=swap"
+      rel="stylesheet"
     />
   </head>
   <body>

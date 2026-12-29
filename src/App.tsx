@@ -1,216 +1,230 @@
-import * as React from "react";
-import { ChevronDown, Cpu, Code, Brain, Zap } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import CheppeduModal from "./components/CheppeduModal";
+import DarasuramSkills from "./components/DarasuramSkills";
+import Hero from "./components/Hero";
+import Karuvarai from "./components/Karuvarai";
+import MandapamTimeline from "./components/MandapamTimeline";
+import Meikeerthi from "./components/Meikeerthi";
+import Navbar, { NAV_ITEMS } from "./components/Navbar";
+import PanchalohaGallery from "./components/PanchalohaGallery";
+import PulliKolamPreloader from "./components/PulliKolamPreloader";
+import { KolamDivider } from "./components/TempleMotifs";
+import Virudhugal from "./components/Virudhugal";
+import { profile } from "./data";
+import type { Project } from "./types";
+import { playManiResonance } from "./utils/sound";
 
-import Navbar from "./components/Navbar";
-import ScrollProgress from "./components/ScrollProgress";
-import Reveal from "./components/Reveal";
-import ExperienceTimeline from "./components/ExperienceTimeline";
-import Projects from "./components/Projects";
-import SpecsBento from "./components/SpecsBento";
-import InteractiveEdgeStudio from "./components/InteractiveEdgeStudio";
-import EducationAwards from "./components/EducationAwards";
-import Footer from "./components/Footer";
-import NeuralNetworkBackground from "./components/NeuralNetworkBackground";
-import SectionHeading from "./components/SectionHeading";
+type Theme = "dark" | "light";
+
+function getInitialTheme(): Theme {
+  if (typeof document !== "undefined") {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+  }
+  return "dark";
+}
 
 export default function App() {
-  const heroRef = React.useRef<HTMLElement>(null);
-
-  // Parallax: hero content drifts up and fades as it scrolls out of view.
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [toast, setToast] = useState<{ message: string; visible: boolean }>({
+    message: "",
+    visible: false,
   });
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 220]);
+
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const vimanaRef = useRef<SVGSVGElement>(null);
+  const wheelRef = useRef<SVGSVGElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const chime = useCallback(() => playManiResonance(soundEnabled), [soundEnabled]);
+
+  const showToast = useCallback((message: string) => {
+    setToast({ message, visible: true });
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast((prev) => ({ ...prev, visible: false }));
+    }, 2800);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#F2E9D8" : "#141210");
+    try {
+      localStorage.setItem("vichruth-theme", theme);
+    } catch {
+      // Ignore storage failures.
+    }
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    chime();
+  };
+
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      if (next) playManiResonance(true);
+      return next;
+    });
+  };
+
+  const handleCopyEmail = async () => {
+    chime();
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      showToast(`EMAIL COPIED // ${profile.email}`);
+    } catch {
+      showToast(`EMAIL // ${profile.email}`);
+    }
+  };
+
+  const handleSelectProject = (project: Project, trigger: HTMLElement | null) => {
+    lastTriggerRef.current = trigger;
+    setSelectedProject(project);
+    chime();
+  };
+
+  const handleCloseModal = useCallback(() => {
+    setSelectedProject(null);
+    lastTriggerRef.current?.focus();
+    lastTriggerRef.current = null;
+  }, []);
+
+  // Agal Vilakku cursor spotlight on fine-pointer devices only.
+  useEffect(() => {
+    const cursorEl = cursorRef.current;
+    if (!cursorEl || !window.matchMedia("(pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const onMove = (e: MouseEvent) => {
+      cursorEl.style.setProperty("--mouse-x", `${e.clientX}px`);
+      cursorEl.style.setProperty("--mouse-y", `${e.clientY}px`);
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, []);
+
+  // Scroll-driven Srivimana parallax & Darasuram wheel rotation (RAF-throttled).
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY || 0;
+      if (wheelRef.current) {
+        wheelRef.current.style.transform = `rotate(${(y * 0.08).toFixed(2)}deg)`;
+      }
+      if (vimanaRef.current && y < window.innerHeight * 1.2) {
+        vimanaRef.current.style.transform = `translateY(${(y * 0.14).toFixed(1)}px)`;
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(update);
+        ticking = true;
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Stone-like reveal animations & active navigation highlighting.
+  useEffect(() => {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    const sectionIds = ["srivimana", ...NAV_ITEMS.map((item) => item.id)];
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length === 0) return;
+        const id = visible[0].target.id;
+        setActiveSection(id === "srivimana" ? "" : id);
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.25, 0.5] },
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) navObserver.observe(el);
+    });
+
+    return () => {
+      revealObserver.disconnect();
+      navObserver.disconnect();
+    };
+  }, []);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 selection:bg-emerald-400 selection:text-zinc-950">
+    <>
+      <div className="granite-grain" aria-hidden="true" />
+      <div ref={cursorRef} className="agal-cursor" aria-hidden="true" />
 
-      {/* Scroll progress indicator */}
-      <ScrollProgress />
+      <PulliKolamPreloader />
 
-      {/* Apple-style sticky Glass Navbar */}
-      <Navbar />
+      <Navbar
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        soundEnabled={soundEnabled}
+        onToggleSound={handleToggleSound}
+        activeSection={activeSection}
+        onChime={chime}
+      />
 
-      {/* Hero: Unveiling Section */}
-      <section
-        id="home"
-        ref={heroRef}
-        className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden px-6 pt-16 pb-12"
+      <main>
+        <Hero vimanaRef={vimanaRef} onChime={chime} />
+        <KolamDivider />
+        <Meikeerthi />
+        <KolamDivider />
+        <PanchalohaGallery onSelectProject={handleSelectProject} onChime={chime} />
+        <KolamDivider />
+        <MandapamTimeline onChime={chime} />
+        <KolamDivider />
+        <DarasuramSkills wheelRef={wheelRef} />
+        <KolamDivider />
+        <Virudhugal />
+        <KolamDivider />
+        <Karuvarai onCopyEmail={handleCopyEmail} onChime={chime} />
+      </main>
+
+      <CheppeduModal project={selectedProject} onClose={handleCloseModal} onNotify={showToast} />
+
+      <div
+        className={`toast-plaque ${toast.visible ? "is-visible" : ""}`}
+        role="status"
+        aria-live="polite"
       >
-        <motion.div style={{ y: bgY }} className="absolute inset-0">
-          <NeuralNetworkBackground />
-        </motion.div>
-
-        {/* Deep ambient grid pattern background */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f29370d_1px,transparent_1px),linear-gradient(to_bottom,#1f29370d_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none" />
-
-        {/* Cinematic glow blobs */}
-        <div className="absolute top-1/4 left-1/2 -z-10 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none" />
-        <div className="absolute top-26 right-12 -z-10 h-72 w-72 rounded-full bg-purple-500/5 blur-[100px] pointer-events-none" />
-
-        {/* Empty top height to push center down */}
-        <div />
-
-        {/* Content Box */}
-        <motion.div
-          style={{ y: heroY, opacity: heroOpacity }}
-          className="mx-auto max-w-7xl w-full text-center space-y-8 z-10"
-        >
-
-          {/* Open-to-work Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mx-auto inline-flex items-center space-x-2.5 rounded-full border border-emerald-900/60 bg-emerald-950/20 px-4 py-1.5 backdrop-blur-sm"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-300">
-              OPEN TO WORK · ML / CV RESEARCH · EDGE AI · AI AUTOMATION
-            </span>
-          </motion.div>
-
-          {/* Name Display */}
-          <div className="space-y-3.5">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="font-display text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl"
-            >
-              Vichruth M.
-            </motion.h1>
-
-            {/* Apple style product line */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35 }}
-              className="mx-auto max-w-3xl font-sans text-xl font-semibold tracking-tight text-zinc-400 sm:text-2xl"
-            >
-              I make heavyweight AI models run on hardware that has{" "}
-              <span className="text-gradient-synapse">no business running them</span>.
-            </motion.h2>
-          </div>
-
-          {/* Intro Paragraph */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mx-auto max-w-2xl font-sans text-sm md:text-base text-zinc-500 leading-relaxed font-medium"
-          >
-            CSE undergrad at VIT Vellore with research internships at two national institutes (NIT Trichy, IIIT Kottayam), a first-author paper pending publication in an IEEE journal, and a live 24/7 production automation system for a real client. Most of my work happens inside a 6GB VRAM budget — my GPU and I have trust issues, but a working relationship.
-          </motion.p>
-
-          {/* Inline Specs Row */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
-            className="flex flex-wrap items-center justify-center gap-6 pt-2 font-mono text-[11px] tracking-wider text-zinc-400 select-none"
-          >
-            <div className="flex items-center space-x-1.5">
-              <Cpu className="h-3.5 w-3.5 text-emerald-400" />
-              <span>&lt;6GB VRAM BUDGET</span>
-            </div>
-            <span className="text-zinc-800 hidden sm:inline">•</span>
-            <div className="flex items-center space-x-1.5">
-              <Code className="h-3.5 w-3.5 text-purple-400" />
-              <span>IEEE PAPER PENDING</span>
-            </div>
-            <span className="text-zinc-800 hidden sm:inline">•</span>
-            <div className="flex items-center space-x-1.5">
-              <Brain className="h-3.5 w-3.5 text-blue-400" />
-              <span>100% OFFLINE ON A PI</span>
-            </div>
-            <span className="text-zinc-800 hidden sm:inline">•</span>
-            <div className="flex items-center space-x-1.5">
-              <Zap className="h-3.5 w-3.5 text-amber-400" />
-              <span>24/7 PROD AUTOMATION</span>
-            </div>
-          </motion.div>
-
-        </motion.div>
-
-        {/* Scroll CTA Indicator */}
-        <motion.div
-          style={{ opacity: heroOpacity }}
-          className="mx-auto flex flex-col items-center justify-center text-zinc-600 mt-12 z-10"
-        >
-          <span className="font-sans text-[10px] tracking-widest font-semibold uppercase mb-1">Scroll to inspect specs</span>
-          <ChevronDown className="h-4 w-4 animate-bounce text-emerald-400" />
-        </motion.div>
-
-      </section>
-
-      {/* Spacing divider */}
-      <div className="h-12 w-full border-t border-zinc-900 bg-zinc-950" />
-
-      {/* Section: Professional Log (Experience) */}
-      <section id="experience" className="bg-zinc-950 py-20 px-6">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <ExperienceTimeline />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Section: The Engineering Lineup (Projects) */}
-      <section id="projects" className="bg-zinc-950 py-20 px-6 border-t border-zinc-900/60">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <Projects />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Section: Technical Specifications (Bento Grid) */}
-      <section id="specs" className="bg-zinc-950 py-20 px-6 border-t border-zinc-900/60">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <SpecsBento />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Section: Interactive EdgeAI Studio Sandbox */}
-      <section id="simulator" className="bg-zinc-950 py-20 px-6 border-t border-zinc-900/60 bg-[radial-gradient(#1f293708_1px,transparent_1px)] bg-[size:2rem_2rem]">
-        <div className="mx-auto max-w-7xl">
-          <Reveal className="mb-8">
-            <SectionHeading
-              layer="04"
-              layerName="Edge Simulator"
-              title="Try the trade-offs yourself."
-              gradientWord="trade-offs"
-              description="Interact with precision sliders and architecture metrics to feel the quantization trade-offs I work with daily — latency, memory, and accuracy under a hard hardware budget."
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <InteractiveEdgeStudio />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Section: Education, Achievements & Honors */}
-      <section id="education" className="bg-zinc-950 py-20 px-6 border-t border-zinc-900/60">
-        <div className="mx-auto max-w-7xl">
-          <Reveal>
-            <EducationAwards />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Footer and Contact Handles */}
-      <Footer />
-
-    </div>
+        {toast.message}
+      </div>
+    </>
   );
 }

@@ -1,48 +1,63 @@
+export type ProjectCategory = "cv" | "edge" | "systems";
+
+export interface MetricItem {
+  value: string;
+  label: string;
+  sub?: string;
+}
+
+export interface CodeHighlight {
+  filename: string;
+  language: string;
+  code: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   subtitle: string;
-  category: string;
-  description: string;
+  tag: string;
+  categories: ProjectCategory[];
+  summary: string;
+  breakdown: string;
   points: string[];
-  metrics: {
-    label: string;
-    value: string;
-  }[];
+  metrics: MetricItem[];
   techStack: string[];
+  featured?: boolean;
   githubUrl?: string;
   demoUrl?: string;
-  codeHighlight?: {
-    filename: string;
-    language: string;
-    code: string;
-  };
+  codeHighlight?: CodeHighlight;
 }
 
 export interface Experience {
   id: string;
-  company: string;
-  role: string;
-  location: string;
   period: string;
+  role: string;
+  company: string;
+  location: string;
   type: string;
-  description: string[];
-  highlightMetric?: {
-    value: string;
-    label: string;
-  };
+  summary: string;
+  points: string[];
+  highlightMetric?: MetricItem;
   technologies: string[];
+  featured?: boolean;
 }
 
-export interface SkillCategory {
+export interface SkillDomain {
   id: string;
+  index: string;
   title: string;
-  iconName: string;
-  skills: {
-    name: string;
-    context: string;
-    vibe?: string; // e.g. "Core", "Hardware", "Optimization", "Familiar"
-  }[];
+  tags: string[];
+}
+
+export interface Publication {
+  id: string;
+  status: string;
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  description: string;
 }
 
 export interface Education {
@@ -51,8 +66,8 @@ export interface Education {
   degree: string;
   period: string;
   location: string;
-  grade: string;
-  gradeLabel: string;
+  grade?: string;
+  gradeLabel?: string;
   details: string[];
 }
 
@@ -63,4 +78,21 @@ export interface Award {
   description: string;
   date: string;
   badge?: string;
+}
+
+export interface Profile {
+  name: string;
+  tagline: string;
+  manifesto: string;
+  availability: string;
+  email: string;
+  secondaryEmail: string;
+  location: string;
+  resumeUrl: string;
+  links: {
+    github: string;
+    linkedin: string;
+    kaggle: string;
+    leetcode: string;
+  };
 }

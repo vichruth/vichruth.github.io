@@ -1,40 +1,40 @@
-# Vichruth M. — Portfolio
+# Vichruth M — Portfolio
 
-Personal portfolio site. Machine learning & edge-AI engineering — computer vision, LLMs, and models optimized to run natively on resource-constrained hardware.
+Personal portfolio site styled in **Neo-Chola Minimalism** — featuring Maalai Deepam (dark granite & bronze) and Olai Chuvadi (light palm-leaf) themes, Srivimana parallax, a scroll-driven Darasuram stone wheel, filterable project gallery with Cheppedu detail modals and code snippets, and a Web Audio brass temple bell (`Mani`).
 
 **Live:** [vichruth.github.io](https://vichruth.github.io)
 
-## Tech stack
+## Stack
 
-- **React 19** + **TypeScript**
-- **Vite** (build & dev server)
-- **Tailwind CSS v4**
-- **Motion** for scroll-driven animation
-- **lucide-react** for icons
+- **React 19** + **TypeScript** (`strict: true`)
+- **Vite 6**
+- **Pure CSS design tokens** (`src/index.css`) — zero runtime animation libraries
+- **lucide-react** for minimal UI icons
 
 ## Local development
 
 ```bash
 npm install
-npm run dev      # start dev server on http://localhost:3000
+npm run dev      # dev server on http://localhost:3000
+npm run lint     # strict tsc --noEmit check
 npm run build    # production build to dist/
-npm run preview  # preview the production build
-npm run lint     # type-check with tsc
+npm run preview  # preview dist/
 ```
 
 ## Deployment
 
-The site is built with Vite and deployed to GitHub Pages automatically via GitHub Actions
-(`.github/workflows/deploy.yml`) on every push to `main`.
+GitHub Actions (`.github/workflows/deploy.yml`) runs `npm ci`, `npm run lint`, and `npm run build`, then deploys `dist/` to GitHub Pages on every push to `main`.
 
 ## Structure
 
 ```
+public/
+  og-image.png   # 1200×630 social preview card
+  resume.pdf     # downloadable résumé
 src/
-  App.tsx              # page composition
-  data.ts              # all content (projects, experience, skills, education)
-  types.ts             # shared types
-  components/          # section components
+  data.ts        # single source of truth (profile, projects, experience, skills, publications, honors)
+  types.ts       # shared strict TypeScript interfaces
+  index.css      # Neo-Chola tokens, themes, plinths, responsive layout
+  utils/sound.ts # muted-by-default Web Audio Mani bell
+  components/    # modular section & UI components
 ```
-
-Content lives in `src/data.ts` — edit there to update projects, experience, and skills.

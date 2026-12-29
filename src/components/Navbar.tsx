@@ -1,123 +1,145 @@
-import * as React from "react";
-import { Cpu } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-import { useLenis } from "../lib/SmoothScroll";
+import { useEffect, useState } from "react";
+import { Bell, Flame, Menu, Sun, X } from "lucide-react";
+import { profile } from "../data";
+import { PuliMudraMark } from "./TempleMotifs";
 
-export default function Navbar() {
-  const [activeSection, setActiveSection] = React.useState("home");
-  const lenis = useLenis();
+export const NAV_ITEMS = [
+  { id: "meikeerthi", label: "Meikeerthi", sub: "About" },
+  { id: "sirpangal", label: "Sirpangal", sub: "Projects" },
+  { id: "kalvettu", label: "Kalvettu", sub: "Experience" },
+  { id: "kalaigal", label: "Kalaigal", sub: "Skills" },
+  { id: "virudhugal", label: "Virudhugal", sub: "Research & Honors" },
+  { id: "karuvarai", label: "Karuvarai", sub: "Contact" },
+] as const;
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "experience", "projects", "specs", "simulator", "education"];
-      const scrollPosition = window.scrollY + 100;
+interface NavbarProps {
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  activeSection: string;
+  onChime: () => void;
+}
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+export default function Navbar({
+  theme,
+  onToggleTheme,
+  soundEnabled,
+  onToggleSound,
+  activeSection,
+  onChime,
+}: NavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
     };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-
-    const offset = 80; // height of navbar
-
-    if (lenis) {
-      lenis.scrollTo(element, { offset: -offset });
-      return;
-    }
-
-    // Fallback (reduced motion / Lenis inactive)
-    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: elementPosition - offset, behavior: "smooth" });
-  };
+    const onResize = () => {
+      if (window.innerWidth > 960) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
-        {/* Brand */}
-        <button
-          type="button"
-          onClick={() => scrollToSection("home")}
-          aria-label="Back to top"
-          className="flex cursor-pointer items-center space-x-2 text-zinc-100 hover:text-white transition-colors"
-          id="nav-brand"
-        >
-          <Cpu className="h-4 w-4 text-emerald-500 animate-pulse" />
-          <span className="font-sans font-semibold tracking-tight text-sm">Vichruth M.</span>
-          <span className="hidden sm:inline-block h-3 w-px bg-zinc-800" />
-          <span className="hidden sm:inline-block font-mono text-[10px] text-zinc-500 tracking-wider font-semibold">EDGE.AI</span>
-        </button>
+    <>
+      <header className="site-nav">
+        <div className="container nav-inner">
+          <a
+            href="#srivimana"
+            className="nav-brand"
+            aria-label={`${profile.name} Home`}
+            onClick={onChime}
+          >
+            <PuliMudraMark />
+            <span>{profile.name}</span>
+          </a>
 
-        {/* Links */}
-        <div className="hidden md:flex items-center space-x-8 font-sans text-xs font-medium text-zinc-400">
-          {[
-            { id: "experience", label: "Experience" },
-            { id: "projects", label: "Projects" },
-            { id: "specs", label: "Tech Specs" },
-            { id: "simulator", label: "Edge Simulator" },
-            { id: "education", label: "Education" }
-          ].map((item) => (
+          <nav aria-label="Primary Navigation">
+            <ul className="nav-links">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className={`nav-link ${activeSection === item.id ? "is-active" : ""}`}
+                    onClick={onChime}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="nav-controls">
             <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`cursor-pointer transition-colors hover:text-zinc-100 ${
-                activeSection === item.id ? "text-emerald-400 font-semibold" : ""
-              }`}
-              id={`nav-link-${item.id}`}
+              type="button"
+              className="control-btn"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "Olai Chuvadi light" : "Maalai Deepam dark"} theme`}
             >
-              {item.label}
+              {theme === "dark" ? (
+                <Flame size={15} aria-hidden="true" />
+              ) : (
+                <Sun size={15} aria-hidden="true" />
+              )}
+              <span className="control-label">
+                {theme === "dark" ? "Maalai Deepam" : "Olai Chuvadi"}
+              </span>
             </button>
-          ))}
-        </div>
 
-        {/* Social Icons & Hire Button */}
-        <div className="flex items-center space-x-4">
-          <a
-            href="https://linkedin.com/in/vichruthm9099"
-            target="_blank"
-            rel="noreferrer"
-            referrerPolicy="no-referrer"
-            className="text-zinc-400 hover:text-emerald-400 transition-colors"
-            aria-label="LinkedIn"
-            id="nav-social-linkedin"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-          </a>
-          <a
-            href="https://github.com/vichruth"
-            target="_blank"
-            rel="noreferrer"
-            referrerPolicy="no-referrer"
-            className="text-zinc-400 hover:text-emerald-400 transition-colors"
-            aria-label="GitHub"
-            id="nav-social-github"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </a>
-          
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="rounded-full bg-zinc-100 px-3.5 py-1.5 font-sans text-xs font-semibold text-zinc-950 transition-all hover:bg-emerald-400 hover:text-zinc-950 hover:shadow-lg hover:shadow-emerald-950/20 active:scale-95"
-            id="nav-btn-hire"
-          >
-            Contact
-          </button>
+            <button
+              type="button"
+              className="control-btn"
+              aria-pressed={soundEnabled}
+              aria-label="Toggle Temple Bell Sound"
+              onClick={onToggleSound}
+            >
+              <Bell size={15} aria-hidden="true" />
+              <span className="control-label">Mani: {soundEnabled ? "On" : "Off"}</span>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+      </header>
+
+      <nav
+        id="mobile-nav-drawer"
+        className={`mobile-drawer ${menuOpen ? "is-open" : ""}`}
+        aria-label="Mobile Navigation"
+        aria-hidden={!menuOpen}
+      >
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={`nav-link ${activeSection === item.id ? "is-active" : ""}`}
+            onClick={() => {
+              onChime();
+              setMenuOpen(false);
+            }}
+          >
+            <span>{item.label}</span>
+            <span className="mobile-drawer__sub">{item.sub}</span>
+          </a>
+        ))}
+      </nav>
+    </>
   );
 }
