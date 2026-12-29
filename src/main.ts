@@ -11,4 +11,11 @@ const app = document.getElementById("app");
 if (app) {
   app.innerHTML = renderPortfolio();
   mountCopyEmail(PORTFOLIO.email);
+
+  // Lazy-load the Canvas 2D patch hero after initial paint so static HTML renders instantly
+  requestAnimationFrame(() => {
+    void import("./modules/patch-hero.ts").then(({ mountPatchHero }) => {
+      mountPatchHero(`${PORTFOLIO.name}.`);
+    });
+  });
 }

@@ -243,12 +243,14 @@ export function renderPortfolio(): string {
       <section class="band hero" id="top">
         <div class="sheet">
           <div class="hero-meta-row">
-            <span class="fig-caption"><strong>FIG. 01</strong> · PATCH EMBEDDING / STATIC BASE</span>
+            <span class="fig-caption"><strong>FIG. 01</strong> · <span id="hero-fig-meta">PATCH EMBEDDING / STATIC BASE</span></span>
             <span class="mono-label">${esc(PORTFOLIO.location)}</span>
           </div>
 
           <div class="hero-name-stage crop-box">
             <h1 class="hero-name">${esc(PORTFOLIO.name)}<span class="dot">.</span></h1>
+            <canvas id="patch-hero-canvas" class="patch-hero-canvas" hidden aria-hidden="true"></canvas>
+            <button type="button" id="skip-intro-btn" class="skip-intro-btn" hidden>Skip intro</button>
           </div>
 
           <p class="hero-line">
