@@ -1,0 +1,185 @@
+@layer layout {
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* Continuous visible 12-column hairline grid behind content */
+  .grid-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0;
+  }
+
+  .grid-backdrop span {
+    border-left: var(--rule-weight) solid var(--grid);
+    height: 100%;
+  }
+
+  .grid-backdrop span:last-child {
+    border-right: var(--rule-weight) solid var(--grid);
+  }
+
+  /* Top sticky instrument index bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    border-bottom: var(--rule-weight) solid var(--grid-strong);
+  }
+
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.1rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand-square {
+    width: 0.7rem;
+    height: 0.7rem;
+    background: var(--signal);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 0.25rem;
+  }
+
+  .top-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .top-nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .top-nav a:hover {
+    color: var(--signal-text);
+  }
+
+  /* 12-column editorial band */
+  .band {
+    position: relative;
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+    border-bottom: var(--rule-weight) solid var(--grid-strong);
+  }
+
+  .band-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem clamp(1rem, 2vw, 1.75rem);
+    align-items: start;
+  }
+
+  .col-12 { grid-column: span 12; }
+  .col-10 { grid-column: span 10; }
+  .col-8 { grid-column: span 8; }
+  .col-7 { grid-column: span 7; }
+  .col-6 { grid-column: span 6; }
+  .col-5 { grid-column: span 5; }
+  .col-4 { grid-column: span 4; }
+  .col-3 { grid-column: span 3; }
+
+  .offset-1 { grid-column-start: 2; }
+  .offset-2 { grid-column-start: 3; }
+
+  /* Subtle corner crop marks for research notebook framing */
+  .crop-box {
+    position: relative;
+  }
+
+  .crop-box::before,
+  .crop-box::after {
+    content: "";
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    border-color: var(--ink);
+    border-style: solid;
+    border-width: 0;
+  }
+
+  .crop-box::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 1.5px;
+    border-left-width: 1.5px;
+  }
+
+  .crop-box::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+
+  @media (max-width: 960px) {
+    .col-8,
+    .col-7,
+    .col-6,
+    .col-5,
+    .col-4,
+    .col-3,
+    .col-10 {
+      grid-column: 1 / -1;
+    }
+
+    .grid-backdrop {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-backdrop span:nth-child(n + 5) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .topbar-inner {
+      flex-wrap: wrap;
+      padding-block: 0.45rem;
+      gap: 0.45rem;
+    }
+
+    .top-nav {
+      width: 100%;
+      gap: 0.85rem;
+    }
+  }
+}

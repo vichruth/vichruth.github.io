@@ -1,0 +1,17 @@
+@layer precision {
+  /* Full FP32 / FP16 / INT8 / INT4 quantization rules arrive in Phase 3 */
+  html[data-precision="fp32"] {
+    --grid-alpha: 0.095;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
