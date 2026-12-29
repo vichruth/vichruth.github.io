@@ -48,5 +48,9 @@ if (app) {
     void import("./modules/skill-matrix.ts").then(({ mountSkillMatrix }) => {
       mountSkillMatrix();
     });
+
+    void import("./modules/field-lightbox.ts").then(({ mountFieldLightbox }) => {
+      mountFieldLightbox();
+    });
   });
 }

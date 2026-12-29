@@ -48,6 +48,18 @@ export interface PublicationItem {
   status: string;
 }
 
+export interface FieldItem {
+  id: string;
+  fig: string;
+  title: string;
+  caption: string;
+  category: "Meeting" | "Award" | "Press" | "Milestone";
+  src: string;
+  alt: string;
+  featured?: boolean;
+  contain?: boolean;
+}
+
 export const PORTFOLIO = {
   name: "Vichruth M",
   monogram: "VM",
@@ -316,11 +328,126 @@ export const PORTFOLIO = {
     },
   ] satisfies readonly PublicationItem[],
   awards: [
+    "Best Gamification in Education Startup Winner, Indian Education Summit (42nd Edition, Bangalore) — OneZ Quiz",
     "2nd Prize, Hackademia graVITas '25",
     "2nd Runner-Up, National Ideathon 2024 (\"Pre-Cog Brakes\")",
     "Competitor, FREUID Challenge 2026 (IJCAI-ECAI)",
     "Kaggle March Machine Learning Mania 2026 and NeuroGolf 2026 competitor",
   ],
+  onezShowcase: {
+    title: "OneZ Quiz",
+    mascotName: "Yaazhi",
+    mascotSrc: "/field/yaazhi.webp",
+    summary:
+      "Tamil/English quiz and exam-prep Android app for Tamil Nadu school and competitive-exam students, featuring Yaazhi daily streaks, offline support, and teacher classrooms. Featured in Dinakaran and Malaimurasu (27 Dec 2026) following the DIET Kaliyampoondi launch in Kancheepuram District.",
+    stats: [
+      { label: "GOOGLE PLAY", value: "5K+" },
+      { label: "RATING", value: "4.7★" },
+      { label: "PRESS", value: "2 dailies" },
+    ],
+  },
+  fieldRecognition: [
+    {
+      id: "director-formal",
+      fig: "F-01",
+      category: "Meeting",
+      title: "Director of School Education, Tamil Nadu",
+      caption: "Presenting the OneZ Quiz Android app and project dossier to the Director of School Education, Tamil Nadu.",
+      src: "/field/director-formal.webp",
+      alt: "Vichruth M presenting the OneZ Quiz tablet and dossier to the Director of School Education, Tamil Nadu",
+      featured: true,
+    },
+    {
+      id: "director-candid",
+      fig: "F-02",
+      category: "Meeting",
+      title: "Appreciation · School Education Directorate",
+      caption: "Candid moment with the Director of School Education, Tamil Nadu during the OneZ Quiz presentation.",
+      src: "/field/director-candid.webp",
+      alt: "Director of School Education, Tamil Nadu smiling and appreciating Vichruth M during the OneZ Quiz presentation",
+      featured: true,
+    },
+    {
+      id: "director-review",
+      fig: "F-03",
+      category: "Meeting",
+      title: "Dossier Walkthrough · School Education Directorate",
+      caption: "Director of School Education, Tamil Nadu reviewing the OneZ Quiz documentation.",
+      src: "/field/director-review.webp",
+      alt: "Director of School Education, Tamil Nadu reading the OneZ Quiz dossier alongside Vichruth M",
+    },
+    {
+      id: "collector-tirupattur",
+      fig: "F-04",
+      category: "Meeting",
+      title: "District Collector, Tirupattur District",
+      caption: "Presenting OneZ Quiz to the District Collector, Tirupattur District.",
+      src: "/field/collector-tirupattur.webp",
+      alt: "Vichruth M presenting OneZ Quiz on a tablet to the Tirupattur District Collector",
+      contain: true,
+    },
+    {
+      id: "ceo-tirupattur",
+      fig: "F-05",
+      category: "Meeting",
+      title: "Chief Educational Officer, Tirupattur District",
+      caption: "Meeting the Chief Educational Officer (CEO), School Education Department, Tirupattur District.",
+      src: "/field/ceo-tirupattur.webp",
+      alt: "Vichruth M with the Chief Educational Officer of Tirupattur District holding the OneZ Quiz tablet",
+      contain: true,
+    },
+    {
+      id: "ies-award",
+      fig: "F-06",
+      category: "Award",
+      title: "Indian Education Summit · Bangalore",
+      caption: "Best Gamification in Education Startup Winner trophy and certificate — 42nd Edition, Bangalore (OneZ Quiz).",
+      src: "/field/ies-award.webp",
+      alt: "Trophy and certificate for Best Gamification in Education Startup Winner presented to OneZ Quiz at the 42nd Indian Education Summit in Bangalore",
+      featured: true,
+      contain: true,
+    },
+    {
+      id: "ies-profile",
+      fig: "F-07",
+      category: "Award",
+      title: "Awardee · 42nd Indian Education Summit",
+      caption: "Representing OneZ Quiz at the 42nd Indian Education Summit, Bangalore.",
+      src: "/field/ies-profile.webp",
+      alt: "Vichruth M wearing the awardee badge at the 42nd Indian Education Summit in Bangalore",
+      featured: true,
+    },
+    {
+      id: "press-1",
+      fig: "F-08",
+      category: "Press",
+      title: "Dinakaran & Malaimurasu · 27 Dec 2026",
+      caption: "Official launch of OneZ Quiz by Principal Valarmathi, DIET Kaliyampoondi, Kancheepuram District. Tap to zoom and read.",
+      src: "/field/press-clip-1.webp",
+      alt: "Tamil newspaper article from 27 December 2026 covering the launch of OneZ Quiz by DIET Kaliyampoondi Principal Valarmathi in Kancheepuram",
+      contain: true,
+    },
+    {
+      id: "press-2",
+      fig: "F-09",
+      category: "Press",
+      title: "Dinakaran & Malaimurasu · 27 Dec 2026",
+      caption: "Press report on the Kancheepuram DIET launch highlighting OneZ Quiz for public exam preparation. Tap to zoom and read.",
+      src: "/field/press-clip-2.webp",
+      alt: "Tamil newspaper column dated 27-12-2026 featuring Vichruth M and DIET Kaliyampoondi Principal Valarmathi launching OneZ Quiz",
+      contain: true,
+    },
+    {
+      id: "onez-playstore",
+      fig: "F-10",
+      category: "Milestone",
+      title: "Google Play · 5K+ Downloads",
+      caption: "OneZ Quiz on Google Play — 5K+ downloads, 4.7★ rating across 14 reviews.",
+      src: "/field/onez-playstore.webp",
+      alt: "Google Play Store screenshot showing OneZ Quiz with 5K+ downloads and a 4.7 star rating",
+      contain: true,
+    },
+  ] satisfies readonly FieldItem[],
   certifications: [
     "Machine Learning Specialization (DeepLearning.AI / Stanford Online)",
     "IIIT Kottayam research internship and AI to Vision",

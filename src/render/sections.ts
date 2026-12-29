@@ -238,7 +238,8 @@ export function renderPortfolio(): string {
           <a href="#work">04 Work</a>
           <a href="#skills">05 Skills</a>
           <a href="#index">06 Index</a>
-          <a href="#contact">07 Contact</a>
+          <a href="#field">07 Field</a>
+          <a href="#contact">08 Contact</a>
         </nav>
       </div>
     </header>
@@ -436,12 +437,72 @@ export function renderPortfolio(): string {
         </div>
       </section>
 
-      <!-- 08 CONTACT -->
+      <!-- 08 FIELD RECOGNITION, PRESS & YAAZHI -->
+      <section class="band" id="field">
+        <div class="sheet">
+          <div class="section-head">
+            <h2 class="section-title">07 / Field <em class="serif-accent">press</em></h2>
+            <span class="fig-caption"><strong>FIG. 08</strong> · ONEZ QUIZ &amp; RECOGNITION</span>
+          </div>
+
+          <div class="onez-intro crop-box">
+            <img
+              src="${esc(PORTFOLIO.onezShowcase.mascotSrc)}"
+              alt="${esc(PORTFOLIO.onezShowcase.mascotName)} mascot for OneZ Quiz"
+              class="yaazhi-mascot"
+              width="120"
+              height="120"
+              loading="lazy"
+            />
+            <div class="onez-intro-body">
+              <div class="mono-label">${esc(PORTFOLIO.onezShowcase.title)} · Mascot: <strong>${esc(PORTFOLIO.onezShowcase.mascotName)}</strong></div>
+              <p>${esc(PORTFOLIO.onezShowcase.summary)}</p>
+              <div class="onez-stats">
+                ${PORTFOLIO.onezShowcase.stats
+                  .map((st) => `<span><small>${esc(st.label)}</small> <strong>${esc(st.value)}</strong></span>`)
+                  .join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            ${PORTFOLIO.fieldRecognition
+              .map(
+                (item) => `
+              <figure class="field-card crop-box ${item.featured ? "is-featured" : ""}">
+                <button
+                  type="button"
+                  class="field-zoom-btn ${item.contain ? "is-contain" : ""}"
+                  data-field-zoom
+                  data-src="${esc(item.src)}"
+                  data-alt="${esc(item.alt)}"
+                  data-title="${esc(item.title)}"
+                  data-caption="${esc(item.caption)}"
+                  aria-label="Inspect ${esc(item.title)} full size"
+                >
+                  <img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" />
+                  <span class="field-zoom-tag">ZOOM ↗</span>
+                </button>
+                <figcaption class="field-cap">
+                  <div class="field-cap-top">
+                    <span class="mono-label"><strong>${esc(item.fig)}</strong> · ${esc(item.category)}</span>
+                  </div>
+                  <h3>${esc(item.title)}</h3>
+                  <p>${esc(item.caption)}</p>
+                </figcaption>
+              </figure>`
+              )
+              .join("")}
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 CONTACT -->
       <section class="band" id="contact">
         <div class="sheet">
           <div class="section-head">
-            <h2 class="section-title">07 / <em class="serif-accent">Contact</em></h2>
-            <span class="fig-caption"><strong>FIG. 08</strong> · DIRECT</span>
+            <h2 class="section-title">08 / <em class="serif-accent">Contact</em></h2>
+            <span class="fig-caption"><strong>FIG. 09</strong> · DIRECT</span>
           </div>
           <a class="contact-email" href="mailto:${esc(PORTFOLIO.email)}">${esc(PORTFOLIO.email)}</a>
           <div class="contact-row">
@@ -463,6 +524,19 @@ export function renderPortfolio(): string {
       <span>${esc(PORTFOLIO.name)} · PRECISION</span>
       <span>VIT Vellore · ${esc(PORTFOLIO.location)}</span>
     </footer>
+
+    <dialog class="field-lightbox" id="field-lightbox" aria-labelledby="fl-title">
+      <div class="fl-inner">
+        <div class="fl-head">
+          <strong id="fl-title"></strong>
+          <button type="button" class="btn" id="fl-close">Close ×</button>
+        </div>
+        <div class="fl-img-wrap">
+          <img id="fl-img" src="" alt="" />
+        </div>
+        <p id="fl-caption" class="mono-label"></p>
+      </div>
+    </dialog>
 
     <aside class="precision-dial" id="precision-dial" aria-label="Quantization precision control">
       <span class="dial-label" aria-hidden="true">PRECISION</span>
