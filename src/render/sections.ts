@@ -171,7 +171,7 @@ export function renderPortfolio(): string {
   const projectBoxes = PORTFOLIO.projects
     .map((proj, idx) => {
       const boxCode = `DET-${String(idx + 1).padStart(2, "0")}`;
-      const featuredClass = idx < 2 ? "featured" : "";
+      const featuredClass = proj.featured ? "featured" : "";
       const linkHtml = proj.url
         ? `<a href="${esc(proj.url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`
         : `<span class="mono-label">No public link</span>`;
@@ -265,6 +265,7 @@ export function renderPortfolio(): string {
 
           <div class="hero-actions">
             <a class="btn btn-signal" href="#contact">Email · ${esc(PORTFOLIO.email)}</a>
+            <a class="btn" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
             <a class="btn" href="#research">View research</a>
             <a class="btn" href="#projects">Projects gallery</a>
           </div>
@@ -510,6 +511,7 @@ export function renderPortfolio(): string {
             <span class="copy-status" id="copy-email-status" role="status" aria-live="polite"></span>
           </div>
           <ul class="contact-links" aria-label="External profiles">
+            <li><a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume — 1-page PDF (no phone) ↗</a></li>
             ${PORTFOLIO.links
               .map(
                 (l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} — ${esc(l.display)} ↗</a></li>`

@@ -25,6 +25,7 @@ export interface ProjectItem {
   tags: readonly string[];
   url?: string;
   note?: string;
+  featured?: boolean;
 }
 
 export interface IndustryRole {
@@ -186,6 +187,7 @@ export const PORTFOLIO = {
         "PyPI tool that quantizes ViT classifiers from FP32 to INT4 and measures size, accuracy, and latency.",
       tags: ["vit", "quantization", "pytorch", "onnx"],
       url: "https://github.com/vichruth/ShrinkLens",
+      featured: true,
     },
     {
       id: "neurolog",
@@ -194,6 +196,24 @@ export const PORTFOLIO = {
         "Offline video search with CLIP and FAISS, about 0.284 s query latency over 1,414 frames, GPU memory about 1.5 GB to 600 MB.",
       tags: ["vit", "clip", "search", "offline", "pytorch", "quantization"],
       url: "https://github.com/vichruth/NeuroLog",
+      featured: true,
+    },
+    {
+      id: "pseudo",
+      name: "Pseudo Is All You Need",
+      summary: "Pseudocode compiler in C with a bytecode VM and C transpiler.",
+      tags: ["c", "compiler"],
+      url: "https://github.com/vichruth/Pseudo-Is-All-You-Need",
+      featured: true,
+    },
+    {
+      id: "veritas",
+      name: "Veritas",
+      summary:
+        "Human-in-the-loop answer-script grading copilot being designed for rubric-decomposed scoring, blind PII redaction, and teacher override. FastAPI endpoints, SQLAlchemy schema, and pgvector:pg17 Docker stack initialized.",
+      note: "In progress — architecture & schema initialized (not yet shipped)",
+      tags: ["llm", "fastapi", "postgresql", "docker"],
+      featured: true,
     },
     {
       id: "edgeid",
@@ -213,13 +233,6 @@ export const PORTFOLIO = {
       name: "InboxIQ",
       summary: "Browser extension that triages student email, bring-your-own-key.",
       tags: ["llm", "fastapi", "extension"],
-    },
-    {
-      id: "pseudo",
-      name: "Pseudo Is All You Need",
-      summary: "Pseudocode compiler in C with a bytecode VM and C transpiler.",
-      tags: ["c", "compiler"],
-      url: "https://github.com/vichruth/Pseudo-Is-All-You-Need",
     },
     {
       id: "niki-lauda",

@@ -1,0 +1,139 @@
+\documentclass[letterpaper,9.5pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.35in, top=0.27in, bottom=0.25in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{A82E08}
+\definecolor{ink}{HTML}{0E0E10}
+\definecolor{muted}{HTML}{4A4A4F}
+
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+% Clean single-column ATS-safe section headings
+\titleformat{\section}{
+  \vspace{-8pt}\scshape\raggedright\bfseries\fontsize{9.5}{10.4}\selectfont\color{ink}
+}{}{0em}{}[\color{ink}\titlerule \vspace{-3.5pt}]
+
+\setlist[itemize]{leftmargin=0.14in, itemsep=0.55pt, parsep=0pt, topsep=0.6pt, partopsep=0pt}
+
+\newcommand{\resumeItem}[1]{\item\fontsize{8.15}{9.55}\selectfont #1}
+\newcommand{\roleHead}[4]{
+  \vspace{1.0pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\fontsize{8.75}{9.9}\selectfont #1} & {\fontsize{8.05}{9.15}\selectfont\color{muted} #2} \\
+    \textit{\fontsize{7.95}{9.1}\selectfont #3} & \textit{\fontsize{7.85}{9.0}\selectfont\color{muted} #4} \\
+  \end{tabular*}\vspace{-2.2pt}
+}
+\newcommand{\projHead}[2]{
+  \vspace{0.8pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{\fontsize{8.35}{9.55}\selectfont #1} & {\fontsize{7.85}{9.0}\selectfont\color{muted} #2} \\
+  \end{tabular*}\vspace{-2.2pt}
+}
+
+\begin{document}
+
+% -------------------- HEADER ("Power Third") --------------------
+\begin{center}
+  {\fontsize{19}{21}\selectfont\bfseries\color{ink} Vichruth M}\\[1.5pt]
+  {\fontsize{8.8}{10}\selectfont\bfseries\color{accent} ML Engineer $\cdot$ Applied AI $\cdot$ Software Engineering}\\[2pt]
+  {\fontsize{7.8}{9}\selectfont\color{muted}
+    Tamil Nadu, India $\;\vert\;$
+    \href{mailto:vichruth.victorious@gmail.com}{vichruth.victorious@gmail.com} $\;\vert\;$
+    \href{https://vichruth.github.io}{vichruth.github.io} $\;\vert\;$
+    \href{https://github.com/vichruth}{github.com/vichruth} $\;\vert\;$
+    \href{https://linkedin.com/in/vichruth}{linkedin.com/in/vichruth} $\;\vert\;$
+    \href{https://leetcode.com/u/vichruth}{leetcode.com/u/vichruth}
+  }
+\end{center}
+\vspace{-8pt}
+
+% -------------------- TECHNICAL SKILLS (Power Third Keyword Strip) --------------------
+\section{Technical Skills}
+{\fontsize{8.1}{9.45}\selectfont
+\textbf{Languages:} Python, C/C++, Kotlin, TypeScript, JavaScript, Java, SQL \\
+\textbf{ML \& Computer Vision:} PyTorch, ViT, TransReID, CLIP, YOLO11-pose, MediaPipe, OpenCV, FAISS, LoRA/PEFT, Hugging Face \\
+\textbf{Compression \& Edge:} FP16/INT8/4-bit quantization, pruning, ONNX Runtime, llama.cpp, TinyML, Raspberry Pi, Android inference \\
+\textbf{Backend, AI \& Infra:} FastAPI, Flask, Django, Node.js, Next.js, React, PostgreSQL (pgvector), Firebase, n8n, Docker, Git, Linux
+}
+\vspace{-4pt}
+
+% -------------------- EXPERIENCE --------------------
+\section{Experience}
+
+\roleHead{Summer Research Intern — Computer Vision \& Model Compression}{May 2026 -- Jun 2026}{Indian Institute of Information Technology (IIIT), Kottayam}{Advisor: Dr. Sridhar Raj S}
+\begin{itemize}
+  \resumeItem{Improved Market-1501 person re-identification to \textbf{92.0\% Rank-1 / 80.5\% mAP} (vs.\ \textbf{91.2\% / 79.8\%} ViT-MTL baseline) within a \textbf{6 GB VRAM} budget by extending TransReID (ViT-B/16) with 5-branch multi-task + GRL domain adversarial heads, ACQM query modulation, FP16, and gradient accumulation.}
+  \resumeItem{Unblocked training from a silent \textbf{0.3\% Rank-1} failure beside normal loss curves by inspecting intermediate tensors and fixing 3 bugs: extraction matrix shape (\texttt{[3368,2]} $\rightarrow$ \texttt{[3368,768]}), BNNeck query/gallery mismatch, and missing identity loss; first-author \textbf{IEEE journal paper pending (2026)}.}
+\end{itemize}
+
+\roleHead{Summer Research Intern — LLM \& Multimodal Edge AI}{Jun 2026 -- Jul 2026}{National Institute of Technology (NIT), Tiruchirappalli}{Advisor: Dr. B. Janet}
+\begin{itemize}
+  \resumeItem{Delivered a fully offline classroom engagement monitor on \textbf{Raspberry Pi 4 (8 GB)} achieving \textbf{$\sim$78\% attentive-classification accuracy} on sample footage by pairing YuNet, SFace, YOLO11-pose, and MediaPipe with a 4-bit quantized local LLM (zero cloud calls).}
+  \resumeItem{Hardened and shipped the local Flask admin portal with live monitoring and SMTP reporting, remediating \textbf{XSS, CSRF, and session} issues uncovered in self-review; journal paper in preparation.}
+\end{itemize}
+
+\roleHead{Founder-Builder \& App Developer — OneZ Quiz / Padasalai}{Nov 2024 -- Present}{Tamil Nadu, India (Padasalai: Nov 2024 -- Jan 2026; OneZ Quiz: Active)}{Kotlin $\cdot$ React $\cdot$ Firebase}
+\begin{itemize}
+  \resumeItem{Scaled \textbf{OneZ Quiz} (Kotlin/Jetpack Compose Android + React/TS admin dashboard) to \textbf{10,000+ Google Play installations} (\textbf{4.7$\star$} on earlier 5K+ snapshot; \textbf{12+ releases}, R8-obfuscated signed builds), cutting Firestore costs via 1-read chapter trees, \textbf{82 composite indexes}, Security Rules RBAC, transactional single-device session locking, and an on-device FSRS spaced-repetition engine.}
+  \resumeItem{Built a PDF/DOCX-to-structured-question AI import pipeline; won \textbf{Best Gamification in Education Startup} (42nd Indian Education Summit, Bangalore), presented to the \textbf{Director of School Education (TN)}, \textbf{Tirupattur Collector \& CEO}, launched at \textbf{DIET Kaliyampoondi (Kancheepuram, 27 Dec 2026)}, and featured in \textbf{Dinakaran \& Malaimurasu}.}
+\end{itemize}
+
+\roleHead{Freelance AI \& Automation Engineer}{2025 -- Present}{Remote — Australian Migration-Services Client}{n8n $\cdot$ Next.js $\cdot$ TypeScript}
+\begin{itemize}
+  \resumeItem{Enriched \textbf{5,832 scraped B2B leads} across \textbf{15+ APIs} and Stripe billing by architecting an \textbf{8-phase} decoupled event-driven self-hosted n8n pipeline and Next.js review dashboard with mandatory human approval gates before every customer-facing AI output.}
+\end{itemize}
+
+\roleHead{Machine Learning Intern}{Feb 2025 -- Sep 2025}{KalkiNi AI Surveillance Systems, Vellore}{Python $\cdot$ OpenCV $\cdot$ PyTorch}
+\begin{itemize}
+  \resumeItem{Cut live CCTV video preprocessing time by \textbf{35\%} by building multi-threaded NumPy/Pandas data pipelines and fine-tuning multi-task transfer-learning threat classifiers.}
+\end{itemize}
+
+\roleHead{AI Intern / Product Developer (Earlier Roles)}{Jan 2025 -- Jun 2025}{Cloudstier Solutions (May--Jun 2025) $\cdot$ Boardly.in (Jan--Feb 2025)}{Django $\cdot$ Node.js}
+\begin{itemize}
+  \resumeItem{Deployed an on-premise \textbf{Django + Microsoft Phi} chatbot with SFT and structured outputs (Cloudstier); shipped Node.js backend reaching \textbf{1,000+ students and 20 partner schools in 37 days} (Boardly.in).}
+\end{itemize}
+
+% -------------------- PROJECTS --------------------
+\section{Selected Projects}
+
+\projHead{ShrinkLens — Model Compression Toolkit (PyPI) $\vert$ \normalfont\fontsize{8}{9}\selectfont\textit{Python, PyTorch, ONNX}}{\href{https://github.com/vichruth/ShrinkLens}{github.com/vichruth/ShrinkLens}}
+\begin{itemize}
+  \resumeItem{Published open-source CLI/package (\texttt{pip install shrinklens}) quantizing real Vision Transformers across \textbf{FP32 $\rightarrow$ FP16 $\rightarrow$ INT8 $\rightarrow$ INT4} with live measured size, accuracy, and inference latency at each step.}
+\end{itemize}
+
+\projHead{NeuroLog — Offline Semantic Video Search $\vert$ \normalfont\fontsize{8}{9}\selectfont\textit{CLIP, FAISS, PyTorch, FP16}}{\href{https://github.com/vichruth/NeuroLog}{github.com/vichruth/NeuroLog}}
+\begin{itemize}
+  \resumeItem{Achieved \textbf{$\sim$0.284 s query latency} over a \textbf{1,414-frame} index fully offline in 6 GB VRAM (RTX 4050), cutting GPU memory from \textbf{$\sim$1.5 GB to $\sim$600 MB} via manual FP16 weight casting without hurting retrieval quality.}
+\end{itemize}
+
+\projHead{Pseudo Is All You Need — Optimizing Compiler $\vert$ \normalfont\fontsize{8}{9}\selectfont\textit{C11, Bytecode VM, TAC IR}}{\href{https://github.com/vichruth/Pseudo-Is-All-You-Need}{github.com/vichruth/Pseudo-Is-All-You-Need}}
+\begin{itemize}
+  \resumeItem{Engineered a dual-backend pseudocode compiler (shared TAC IR $\rightarrow$ stack Bytecode VM + freestanding C11 transpiler), achieving \textbf{100\% cross-backend differential parity} and \textbf{28--55\%} TAC \texttt{-O1} pruning.}
+\end{itemize}
+
+\projHead{Veritas — Evidence-Cited Grading Copilot $\vert$ \normalfont\fontsize{8}{9}\selectfont\textit{FastAPI, SQLAlchemy, pgvector, Docker}}{In progress}
+\begin{itemize}
+  \resumeItem{Designing a rubric-decomposed grading copilot with blind PII redaction and teacher override; SQLAlchemy schema, FastAPI exam/submission endpoints, and \texttt{pgvector:pg17} Docker stack initialized (not yet shipped).}
+\end{itemize}
+
+% -------------------- EDUCATION, PUBLICATIONS, HONOURS --------------------
+\section{Education, Publications \& Honours}
+\begin{itemize}
+  \resumeItem{\textbf{VIT Vellore} — B.Tech, Computer Science and Engineering (Jul 2024 -- Jul 2028) \hfill \textit{CBSE 85\%, MIRS (2024)}}
+  \resumeItem{\textbf{Publications:} First-author, pending publication in \textbf{IEEE journal (2026)} — \textit{Person Re-Identification using Multi-Task Vision Transformers with Domain Adversarial Training} (IIIT Kottayam); 2nd paper in prep (NIT Trichy edge-AI classroom monitor).}
+  \resumeItem{\textbf{Honours:} \textbf{Best Gamification in Education Startup} (42nd IES Bangalore); \textbf{2nd Prize}, Hackademia graVITas '25 (FFCS-Buddy); \textbf{2nd Runner-Up}, National Ideathon 2024; \textbf{FREUID Challenge 2026 (IJCAI-ECAI)} \& Kaggle March ML Mania 2026.}
+  \resumeItem{\textbf{Leadership \& Certs:} Founding contributor, \textbf{Aazhi Dynamics} (ROV perception); Junior Core, Electronics Club VIT; AI Campus Ambassador, Masters' Union; DeepLearning.AI ML Specialization; IIT Madras App Dev Workshop.}
+\end{itemize}
+
+\end{document}
